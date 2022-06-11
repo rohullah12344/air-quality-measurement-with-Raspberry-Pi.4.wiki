@@ -118,6 +118,6 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 
  ` rr@raspberrypi:~/air-quality-measurement-with-Raspberry-Pi.4 $ sudo python3 hava.py`
 
-
+![sonuc](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/sonuc.png)
 
 
