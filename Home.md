@@ -51,7 +51,7 @@ Kanalımıza isim vererek açıklama kısmında isteğe bağlı açıklama yapı
 
 En son olarak “API Keys” sekmesine tıklıyoruz, Thingspeak bize Thingspeak ortamına veri transferi için ‘'Write API key” ve Thingspeak platformundan diğer platformuna veri aktarımı için “Read API key” anahtarları veriyor. ''Write API key” kodlarda kullanmak üzere kopyalayıp kaydediyoruz
 
-![api](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/api.png)
+![api1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/api1.png)
 
  ### Kodlar
  MCP3008 entegresinin Raspberry pi ile haberleşmeyi sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalar[Raspberry Pi Gas Sensor MQ](https://github.com/tutRPi/Raspberry-Pi-Gas-Sensor-MQ) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplayan gazlar dışında diğer gazların değişimi incelemek isteyenler [mq2 datasheette](https://datasheetspdf.com/datasheet/MQ-2.html)log formundak verilen gazların karakteristik eğrisini (x,y) konumu ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanılarak bulunabilir ve seçilen gaza bağlı olarak kodları değiştirebilir.
