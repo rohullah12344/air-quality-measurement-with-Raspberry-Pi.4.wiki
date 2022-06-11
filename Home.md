@@ -55,6 +55,69 @@ En son olarak “API Keys” sekmesine tıklıyoruz, Thingspeak bize Thingspeak 
 
  ### Kodlar
  MCP3008 entegresinin Raspberry pi ile haberleşmeyi sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalar[Raspberry Pi Gas Sensor MQ](https://github.com/tutRPi/Raspberry-Pi-Gas-Sensor-MQ) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplayan gazlar dışında diğer gazların değişimi incelemek isteyenler [mq2 datasheette](https://datasheetspdf.com/datasheet/MQ-2.html)log formundak verilen gazların karakteristik eğrisini (x,y) konumu ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanılarak bulunabilir ve seçilen gaza bağlı olarak kodları değiştirebilir.
-Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın sıcaklık ve nem değerleri, LPG, CO ve duman değişimlerini ekrana yazdırmasını ve bahsi geçen bileşenlerin verilerini Thingspeak ortamına aktarılmasını sağlanmaktadır.
 
- 
+Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın sıcaklık ve nem değerleri, LPG, CO ve duman değişimlerini ekrana yazdırılması ve bahsi geçen bileşenlerin verilerini Thingspeak ortamına aktarılması sağlanmaktadır.
+
+![kodd](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/kodd.png)
+
+ #### Kodla ilgili bazı açıklamalar:
+* `from mq import *` ile mq2 gaz sensörön analog çıkışından alınan verlere bağlaı olarak kalibrasyon işlemi ve ortamdaki LPG,CO ve dumanı oranı PPM cinsinden hesaplayan dosyayı çağırılmaktadır.`from urllib.request import urlopen` ile Thingspeak ortamına veri aktarılması için gerekli kütüphane  çağrılmaktadır.`1import RPi.GPIO as GPIO` ile Raspberry GPIO import ediliyor. `import dht11`  DHT için ilgili kütüphane çağırır. `import time` ile zaman fonksiyonu import edilir. `GPIO.setwarnings(False)` ile GPIO hata verme uyarısı pasif edilir. `GPIO.setmode(GPIO.BCM)` ile GPIO konfigürasyonu BCM formatında ayarlanıyor. `sensor = dht11.DHT11(pin=14)` ile Raspberry 14’cu pini ile sıcaklık ve nem verileri alımı  gerçekleşirler.`API = "X6UBWOZQPCJ31REM"` ile oluşturduğumuz  Thingspeak  `Writ key` yazılıyor .`URL = "https://api.thingspeak.com/update?api_key={}".format(API)` ile verilen API anahtar ile Thingspeak ortamına veri aktarımı için URL oluşturulur.
+* Sonsuz döngü içerisinde  sıcaklık ve nem değerleri okunur ve mq2.py dosyasında MQ2 kalibrasyon işlemi ve  LPG,CO ve duman hesaplanması MQ() fonksiyonu ile yapılır ve ekranı yazdırılır.
+
+ `try:
+
+     print("Press CTRL+C to abort.")
+
+     mq = MQ();
+
+     while True:
+
+       result =sensor.read()
+
+        if result.is_valid():
+
+            perc = mq.MQPercentage()
+
+            print("Sıcaklık:{}C  Nem:{}%  LPG:{}pmm  CO:{}pmm  Duman:{}pmm ".format(result.temperature,result.humidity,perc["GAS_LPG"], perc["CO"], perc["SMOKE"]))`
+
+* Oluşturdoğumu UR ile Thingspeak kanal kısmında oluşturduğumu alanlara her 15s içeresinde veri transferi  aşağıdaki kod ile gerçekleşir.
+
+            `thingspeakHttp =URL + "&field1={}&field2={}&field3={}&field4={}&field5={}".format(result.temperature,result.humidity,perc["GAS_LPG"], 
+            perc["CO"], perc["SMOKE"])
+            conn = urlopen(thingspeakHttp)  
+            time.sleep(15)`
+
+* En son olarak sistemde hata  veya açık devre var ise sistem çalışması aşağıdaki kod ile sonlandırılır
+
+      `except:
+
+      print("\nSonlandirildi")
+
+      GPIO.cleanup()` 
+
+####Test ve sonuçlar
+Kodu çalıştırmadan önce gerekli kütüphanelerin yüklememiz gerekmektedir. DHT11 sensör için kütüphanesi şu kod ile indiriyoruz
+
+ `git clone https://github.com/adafruit/Adafruit_Python_DHT.git && cd Adafruit_Python_DHT`
+
+MCP3008 entegresi kütüphanesi aşağıdaki komu ile kuruyoruz.
+ `sudo apt-get install -y python3-dev`
+Thingspeak kütüphanesi aşağıdaki komutular kullanarak kuruyoruz.
+
+    `pip3 install Thingspeak`.
+    `pip3 install urllib3`.
+ve son olarak Raspberry pi ‘nin MCP3008 entegresi ile haberleşmeyi sağlamamız için Raspberry pi SPI protokolü aktive hale getiriyoruz.
+
+ve en son olarak projemizin Github 'da saklanan kodumuzu terminal üzerine aşağıdaki komut yazarak indiriyoruz
+
+`git clone https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4`  
+
+ `air-quality-measurement-with-Raspberry-Pi.4 $`\` 
+
+DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht11 dosyasını kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörün içeresine  atıyoruz ve kodumuzu çalıştırıyoruz.
+
+ ` rr@raspberrypi:~/air-quality-measurement-with-Raspberry-Pi.4 $ sudo python3 hava.py`
+
+
+
+
