@@ -133,4 +133,4 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 
 
 >**Not:**
->Projenin çalışabilmesi için air-quality-measurement-with-Raspberry-Pi.4  klasör içerisinde  dht11 dosyasının olması gerekiyor, bunun için >Adafruit_Python_DHT klasöründen  dht111 dosyasını  kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörüne atmamız lazım , aksi halde >kodlarımız hata verecektir!.
+Projenin çalışabilmesi için air-quality-measurement-with-Raspberry-Pi.4  klasör içerisinde  dht11 dosyasının olması gerekiyor, bunun için Adafruit_Python_DHT klasöründen  dht111 dosyasını  kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörüne atmamız lazım , aksi halde kodlarımız hata verecektir!.
