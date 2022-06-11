@@ -114,7 +114,7 @@ Thingspeak kütüphanesi aşağıdaki komutular kullanarak kuruyoruz.
    `pip3 install urllib3`.
 
  son olarak Raspberry pi ‘nin MCP3008 entegresi ile haberleşmeyi sağlamamız için Raspberry pi SPI protokolü aktive hale getiriyoruz.
-[spi](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/spi.png)
+![spi](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/spi.png)
 
 projemizin çalıştırılması için  Github 'da saklanan kodumuzu terminal üzerine aşağıdaki komut yazarak indiriyoruz
 
@@ -130,3 +130,6 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 
 ![thingspeak](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/thingspeak.png)
 
+
+>**Not:**
+>Projenin çalışabilmesi için air-quality-measurement-with-Raspberry-Pi.4  klasör içersinde  dht11 dosyasının olması gerekiyor, bunun için >Adafruit_Python_DHT klasöründen  dht111 dosyasını  kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörüne atmamız lazım , aksi halde >kodlarımız hata verecektir!.
