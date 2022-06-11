@@ -46,7 +46,7 @@ Devrenin kurumu şekilde 3 verilmiştir. Burada MQ2 gaz sensörü ve DHT11 sens�
  
  Kod yazımına geçmeden önce Thingspeak hesabına ihtiyacımız var. Buradaki https://thingspeak.com/ bağlantıya tıklayarak Thingspeak platformuna geçiş yapıp bir hesap oluştururuz. Hesabı oluşturduktan sonra sisteme giriş yapıyoruz ve NEW Channel tıklayarak kanalımızı oluşturuyoruz.
  
-![kanal](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/kanal.png)
+![kanal1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/kanal1.png)
     
 Kanalımıza isim vererek açıklama kısmında isteğe bağlı olarak açıklama yapıyoruz. Field kısmı, veri aktarmak istediğimiz kısımdır. Thingspeak ücretsiz sürümünü kullandığımız için yalnızca 8 parametreye izin verilir. Daha fazla parametremiz varsa, ücretli sürümü kullanarak field sayısını artırabiliriz. Field1, field2, field3, field4 ve field5 kısımları sırasıyla Sıcaklık, nem, LPG, CO ve duman verilerinin aktarılması için ayarlıyoruz.
 
