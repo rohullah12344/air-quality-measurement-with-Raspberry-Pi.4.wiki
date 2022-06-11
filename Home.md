@@ -64,7 +64,7 @@ Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın s�
 ![kodd](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/kodd.png)
 
 #### Kodlarla ilgili bazı açıklamalar:
-* `from mq import *` ile mq2 gaz sensörün analog çıkışından alınan verilere bağlı olarak kalibrasyon işlemi ve ortamdaki LPG,CO ve dumanı oranı PPM cinsinden hesaplayan dosyayı çağırılmaktadır.`from urllib.request import urlopen` ile Thingspeak ortamına veri aktarılması için gerekli kütüphane  çağrılmaktadır.`1import RPi.GPIO as GPIO` ile Raspberry GPIO import ediliyor. `import dht11`  DHT için ilgili kütüphane çağrılmaktadır. `import time` ile zaman fonksiyonu import edilir. `GPIO.setwarnings(False)` ile GPIO hata verme uyarısı pasif edilir. `GPIO.setmode(GPIO.BCM)` ile GPIO konfigürasyonu BCM formatında ayarlanıyor. `sensor = dht11.DHT11(pin=14)` ile Raspberry 14’cu pini ile sıcaklık ve nem verileri alımı  gerçekleştirilir.'API = "X6UBWOZQPCJ31REM"` oluşturduğumuz  Thingspeak  `Writ key` yazılıyor ve `URL = "https://api.thingspeak.com/update?api_key={}".format(API)` ile verilen API anahtar ile Thingspeak ortamına veri aktarımı için URL oluşturulur.
+* `from mq import *` ile mq2 gaz sensörün analog çıkışından alınan verilere bağlı olarak kalibrasyon işlemi ve ortamdaki LPG,CO ve dumanı oranı PPM cinsinden hesaplayan dosyayı çağırılmaktadır.`from urllib.request import urlopen` ile Thingspeak ortamına veri aktarılması için gerekli kütüphane  çağrılmaktadır.`1import RPi.GPIO as GPIO` ile Raspberry GPIO import ediliyor. `import dht11`  DHT için ilgili kütüphane çağrılmaktadır. `import time` ile zaman fonksiyonu import edilir. `GPIO.setwarnings(False)` ile GPIO hata verme uyarısı pasif edilir. `GPIO.setmode(GPIO.BCM)` ile GPIO konfigürasyonu BCM formatında ayarlanıyor. `sensor = dht11.DHT11(pin=14)` ile Raspberry 14’cu pini ile sıcaklık ve nem verileri alımı  gerçekleştirilir. `API = "X6UBWOZQPCJ31REM"` oluşturduğumuz  Thingspeak  `Writ key` yaziyoruz ve `URL = "https://api.thingspeak.com/update?api_key={}".format(API)` ile verilen API anahtarı ile Thingspeak ortamına veri aktarımı için URL oluşturyoruz.
 * Aşağıdaki kodlar ile  Sonsuz döngü içerisinde  sıcaklık ve nem değerleri okunur ve mq2.py dosyasında MQ2 kalibrasyon işlemi ve  LPG,CO ve duman hesaplanması MQ() fonksiyonu ile yapılır ve ekranı yazdırılır.
 
     `try:
@@ -73,7 +73,7 @@ Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın s�
 
       mq = MQ();
 
-     while True:
+      while True:
 
        result =sensor.read()
 
@@ -107,17 +107,20 @@ Kodu çalıştırmadan önce gerekli kütüphanelerin yüklememiz gerekmektedir.
 MCP3008 entegresi kütüphanesini aşağıdaki komu ile kuruyoruz.
 
  `sudo apt-get install -y python3-dev`
+
 Thingspeak kütüphanesi aşağıdaki komutular kullanarak kuruyoruz.
 
-    `pip3 install Thingspeak`.
-    `pip3 install urllib3`.
-ve son olarak Raspberry pi ‘nin MCP3008 entegresi ile haberleşmeyi sağlamamız için Raspberry pi SPI protokolü aktive hale getiriyoruz.
+   `pip3 install Thingspeak`.
+   `pip3 install urllib3`.
 
-ve en son olarak projemizin Github 'da saklanan kodumuzu terminal üzerine aşağıdaki komut yazarak indiriyoruz
+ son olarak Raspberry pi ‘nin MCP3008 entegresi ile haberleşmeyi sağlamamız için Raspberry pi SPI protokolü aktive hale getiriyoruz.
+[spi](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/spi.png)
+
+projemizin çalıştırılması için  Github 'da saklanan kodumuzu terminal üzerine aşağıdaki komut yazarak indiriyoruz
 
 `git clone https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4`  
 
- `air-quality-measurement-with-Raspberry-Pi.4 $`\` 
+ `cd air-quality-measurement-with-Raspberry-Pi.4 $`\` 
 
 DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht11 dosyasını kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörün içeresine  atıyoruz ve kodumuzu çalıştırıyoruz.
 
@@ -126,3 +129,4 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 ![sonucc](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/sonucc.png)
 
 ![thingspeak](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/thingspeak.png)
+
