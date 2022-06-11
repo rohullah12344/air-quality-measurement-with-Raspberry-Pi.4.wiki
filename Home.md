@@ -15,7 +15,7 @@ Proje için gerekli bileşenler şunlardır.
 * Bi-directional logic level converter(TTL).
 * 2 tane 10k direnc, Kablolar ve breadboard.
 
-![gerekliaygitlar](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/gerekliaygitlar.png).
+![gerekliaygitlar1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/gerekliaygitlar1.png).
 
 **Şekil 2:** a. DHT11 sensörü, b. MQ2 sensörü c. seviyesi dönüştürücü (TTL), d. MCP3008, e. Raspberry Pi.
 
