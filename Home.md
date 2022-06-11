@@ -37,7 +37,7 @@ Devrenin kurumu şekilde 3 verilmiştir. Burada MQ2 gaz sensörü ve DHT11 sens�
  MCP3008'nın port 0'ı TTL'nin RX0'ına bağlarız. Karşı tarafta, MQ2 sensörünün analog (A0) çıkışı TTL RX1 pine bağlarız . Ayrıca Raspberry Pi' 3.3V 
  gerilimi TTL'nin  (LV) tarafına  ve 5V  ise (HV) tarafına bağlıyoruz. 
  
- ![devre%20kurumu1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/devre%20kurumu1.png) ![MCP3008%20Baglanti](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/MCP3008%20Baglanti.png)
+ ![devre%20kurumu1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/devre%20kurumu1.png) ![MCP3008%20Baglanti1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/MCP3008%20Baglanti1.png)
 
 **Şekil 3.** Devre Kurumu ve MCP3008 entegresinin Raspberry Pi'nin SPI pinlere bağlanması
  
