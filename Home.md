@@ -19,11 +19,11 @@ Proje için gerekli bileşenler şunlardır.
 
 **Şekil 2:** a. DHT11 sensörü, b. MQ2 sensörü c. seviyesi dönüştürücü (TTL), d. MCP3008, e. Raspberry Pi.
 
-DHT11 sensör sayısal çıkışı olan bir sensördür, bu sensörü kullanarak ortamdaki nem ve sıcaklık değerleri Raspberry pi ile kolay bir şekilde ölçülebilmektedir. MQ2 gaz sensörü ise yapısındı analog ve dijital çıkışları bulundurmaktadır. Ortamdaki sadece gazların varlığı tespit edilmek isteniyorsa bu sensörün dijital çıkışının (DO) kullanılması yeterli olacaktır, ancak havadaki farklı gazların değişimi ölçülmek istendiğinde bu sensörün analog çıkışını kullanmamız gerekmektedir. MQ2 gaz sensörü farklı gazların için kullanımı [mq2 datasheetten](https://datasheetspdf.com/datasheet/MQ-2.html) ve gazların varlığına bağlı olarak analog çıkış gerilim hesaplanması da hazırladığım [PDF](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/pdf.11.pdf) dosyasından okuyabilirsiniz.
+DHT11 sensör sayısal çıkışı olan bir sensördür, bu sensörü kullanarak ortamdaki nem ve sıcaklık değerleri Raspberry pi ile kolay bir şekilde ölçülebilmektedir. MQ2 gaz sensörü ise yapısında analog ve dijital çıkışları bulundurmaktadır. Ortamda sadece gazların varlığı tespit edilmek isteniyorsa bu sensörün dijital çıkışının (DO) kullanılması yeterli olacaktır, ancak havadaki farklı gazların değişimi ölçülmek istendiğinde bu sensörün analog çıkışını kullanmamız gerekmektedir. MQ2 gaz sensörü hakkında bilgilere [mq2 datasheet](https://datasheetspdf.com/datasheet/MQ-2.html)ten ve gazların varlığına bağlı olarak analog çıkış gerilimin hesaplanması hazırladığım [PDF](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/pdf.11.pdf) dosyasından okuyabilirsiniz.
 
-Raspberry Pi'nin sadece dijital sinyalleri işleyebilir ve yorumlayabilir, kendi başına analog sinyalleri işleyememektedir, bunun için MQ 2 sensörden alınan analog verileri Raspberry Pi'nin tarafından yönetebilmesi için bir analogdan dijital dönüştürücüye ihtiyacımız var. ADC olarak MCP3008 entegresi kullanılabilir. Raspberry Pi, MCP3008 kullanarak analog sinyalleri yorumlayabilir. MCP3008 hakkında gerekli bilgilere ve Raspberry pi ile haberleşme hakkında [buradan](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/mcp3008) ulaşabilirsiniz. Sensörlerin beslemesi için Raspberry pi 5v'ten yararlandık ,5v GPIO'lar için çok fazla bir voltaj olmasından 5V to 3.3v döüştüren Bi-directional logic level converteri kullandık.
+Raspberry Pi sadece dijital sinyalleri işleyebilir ve yorumlayabilir, kendi başına analog sinyalleri işleyememektedir. Bunun için MQ2 sensörden alınan analog verileri Raspberry Pi tarafından yönetebilmesi için bir analog dijital dönüştürücüye ihtiyacımız var. ADC olarak MCP3008 entegresi kullanılabilir. Raspberry Pi, MCP3008 kullanarak analog sinyalleri yorumlayabilir. MCP3008 ve MCP3008'nin Raspberry pi ile haberleşmesi hakkında gerekli bilgilere [buradan](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/mcp3008) ulaşabilirsiniz. Sensörlerin beslenmesi için Raspberry pi 5v'ten yararlanıyoruz ,5v GPIO'lar için çok fazla bir voltaj olmasından 5V to 3.3v döüştüren Bi-directional logic level converteri kullanıyoruz.
 
-Devrenin kurumu şekilde 3 verilmiştir. Burada MQ2 gaz sensörü ve DHT11 sensörün beslemesi Raspberry Pi'nin 5v pinden sağlanmaktır .MCP2008 entegresi,  Raspberry pi ile hızlı haberleşme ve veri aktarımı sağlayabilen SPI pinlere sırasıyla şu şekilde bağlayalalım.
+Devrenin kurumu şekilde 3 verilmiştir. Burada MQ2 gaz sensörü ve DHT11 sensörün beslenmesi Raspberry Pi'nin 5v pinden sağlanmaktır .MCP2008 entegresi,  Raspberry pi ile hızlı haberleşmeyi ve veri aktarımı sağlayabilen SPI pinlere sırasıyla şu şekilde bağlayabiliriz.
 
 * VDD (Pin 16) 3.3V'a 
 * VREF (Pin 15) 3.3V'a 
@@ -48,7 +48,7 @@ Devrenin kurumu şekilde 3 verilmiştir. Burada MQ2 gaz sensörü ve DHT11 sens�
  
 ![kanal](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/kanal.png)
     
-Kanalımıza isim vererek açıklama kısmında isteğe bağlı açıklama yapıyoruz. Field kısmı, veri aktarmak istediğimiz kısımdır. Thingspeak ücretsiz sürümünü kullandığımız için yalnızca 8 parametreye izin verilir. Daha fazla parametremiz varsa, ücretli sürümü kullanarak field sayısını artırabiliriz. Field1, field2, field3, field4 ve field5 kısımları sırasıyla Sıcaklık, nem, LPG, CO ve duman verilerinin aktarılması için ayarlıyoruz.
+Kanalımıza isim vererek açıklama kısmında isteğe bağlı olarak açıklama yapıyoruz. Field kısmı, veri aktarmak istediğimiz kısımdır. Thingspeak ücretsiz sürümünü kullandığımız için yalnızca 8 parametreye izin verilir. Daha fazla parametremiz varsa, ücretli sürümü kullanarak field sayısını artırabiliriz. Field1, field2, field3, field4 ve field5 kısımları sırasıyla Sıcaklık, nem, LPG, CO ve duman verilerinin aktarılması için ayarlıyoruz.
 
 ![chanelsetting](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/chanelsetting.png)
 
@@ -57,14 +57,14 @@ En son olarak “API Keys” sekmesine tıklıyoruz, Thingspeak bize Thingspeak 
 ![api1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/api1.png)
 
  ### Kodlar
- MCP3008 entegresinin Raspberry pi ile haberleşmeyi sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalar[Raspberry Pi Gas Sensor MQ](https://github.com/tutRPi/Raspberry-Pi-Gas-Sensor-MQ) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplayan gazlar dışında diğer gazların değişimi incelemek isteyenler [mq2 datasheette](https://datasheetspdf.com/datasheet/MQ-2.html)log formundaki verilen gazların karakteristik eğrisini (x,y) konumu ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanılarak bulabilirler ve seçilen gaza bağlı olarak kodları değiştirebilirler.
+ MCP3008 entegresinin Raspberry pi ile haberleşmesini sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalara[Raspberry Pi Gas Sensor MQ](https://github.com/tutRPi/Raspberry-Pi-Gas-Sensor-MQ) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplanan gazlar dışında diğer gazların değişimi incelemek isteyenler [mq2 datasheette](https://datasheetspdf.com/datasheet/MQ-2.html)log formundaki verilen gazların karakteristik eğrisini (x,y) konumu ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanılarak bulabilirler ve seçilen gaza bağlı olarak kodları değiştirebilirler.
 
-Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın sıcaklık ve nem değerleri, LPG, CO ve duman değişimlerini ekrana yazdırılması ve bahsi geçen bileşenlerin verilerini Thingspeak ortamına aktarılması sağlanmaktadır.
+Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın sıcaklık ve nem değerleri, LPG, CO ve duman değişimlerininin ekrana yazdırılması ve bahsi geçen bileşenlerin verilerini Thingspeak ortamına aktarılması sağlanmaktadır.
 
 ![kodd](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/kodd.png)
 
 #### Kodlarla ilgili bazı açıklamalar:
-* `from mq import *` ile mq2 gaz sensörün analog çıkışından alınan verilere bağlı olarak kalibrasyon işlemi ve ortamdaki LPG,CO ve dumanı oranı PPM cinsinden hesaplayan dosyayı çağırılmaktadır.`from urllib.request import urlopen` ile Thingspeak ortamına veri aktarılması için gerekli kütüphane  çağrılmaktadır.`1import RPi.GPIO as GPIO` ile Raspberry GPIO import ediliyor. `import dht11`  DHT için ilgili kütüphane çağrılmaktadır. `import time` ile zaman fonksiyonu import edilir. `GPIO.setwarnings(False)` ile GPIO hata verme uyarısı pasif edilir. `GPIO.setmode(GPIO.BCM)` ile GPIO konfigürasyonu BCM formatında ayarlanıyor. `sensor = dht11.DHT11(pin=14)` ile Raspberry 14’cu pini ile sıcaklık ve nem verileri alımı  gerçekleştirilir. `API = "X6UBWOZQPCJ31REM"` oluşturduğumuz  Thingspeak  `Writ key` yaziyoruz ve `URL = "https://api.thingspeak.com/update?api_key={}".format(API)` ile verilen API anahtarı ile Thingspeak ortamına veri aktarımı için URL oluşturyoruz.
+* `from mq import *` ile mq2 gaz sensörün analog çıkışından alınan verilere bağlı olarak kalibrasyon işlemi ve ortamdaki LPG,CO ve dumanı oranı PPM cinsinden hesaplayan dosya çağırılmaktadır.`from urllib.request import urlopen` ile Thingspeak ortamına veri aktarılması için gerekli kütüphane  çağrılmaktadır.`1import RPi.GPIO as GPIO` ile Raspberry GPIO import ediliyor. `import dht11`  DHT için ilgili kütüphane çağrılmaktadır. `import time` ile zaman fonksiyonu import edilir. `GPIO.setwarnings(False)` ile GPIO hata verme uyarısı pasif edilir. `GPIO.setmode(GPIO.BCM)` ile GPIO konfigürasyonu BCM formatında ayarlanıyor. `sensor = dht11.DHT11(pin=14)` ile Raspberry 14’cu pini ile sıcaklık ve nem verileri alımı  gerçekleştirilir. `API = "X6UBWOZQPCJ31REM"` oluşturduğumuz  Thingspeak  `Writ key` yaziyoruz ve `URL = "https://api.thingspeak.com/update?api_key={}".format(API)` ile verilen API anahtarı ile Thingspeak ortamına veri aktarımı için URL oluşturuyoruz.
 * Aşağıdaki kodlar ile  Sonsuz döngü içerisinde  sıcaklık ve nem değerleri okunur ve mq2.py dosyasında MQ2 kalibrasyon işlemi ve  LPG,CO ve duman hesaplanması MQ() fonksiyonu ile yapılır ve ekranı yazdırılır.
 
     `try:
@@ -83,7 +83,7 @@ Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın s�
 
             print("Sıcaklık:{}C  Nem:{}%  LPG:{}pmm  CO:{}pmm  Duman:{}pmm ".format(result.temperature,result.humidity,perc["GAS_LPG"], perc["CO"], perc["SMOKE"]))`
 
-* Ayarladığımız URL ile Thingspeak Channel  kısmında oluşturduğumu alanlara(field) her 15s içeresinde veri transferi  aşağıdaki kod ile gerçekleştiriyoruz.
+* Ayarladığımız URL ile Thingspeak Channel  kısmında oluşturduğumuz alanlara(field) her 15s içeresinde veri transferi  aşağıdaki kod ile gerçekleştiriyoruz.
 
             `thingspeakHttp =URL + "&field1={}&field2={}&field3={}&field4={}&field5={}".format(result.temperature,result.humidity,perc["GAS_LPG"], 
             perc["CO"], perc["SMOKE"])
@@ -100,20 +100,21 @@ Aşağıda verilen, Thonny IDE kullanılarak Python program kodu ile ortamın s�
 
 ### Test ve sonuçlar
 
-Kodu çalıştırmadan önce gerekli kütüphanelerin yüklememiz gerekmektedir. DHT11 sensör kütüphanesi şu kod ile indiriyoruz
+Kodu çalıştırmadan önce gerekli kütüphaneleri yüklememiz gerekmektedir. DHT11 sensör kütüphanesi şu kod ile indiriyoruz
 
  `git clone https://github.com/adafruit/Adafruit_Python_DHT.git && cd Adafruit_Python_DHT`
 
-MCP3008 entegresi kütüphanesini aşağıdaki komu ile kuruyoruz.
+MCP3008 entegresi kütüphanesini aşağıdaki komut ile kuruyoruz.
 
  `sudo apt-get install -y python3-dev`
 
-Thingspeak kütüphanesi aşağıdaki komutular kullanarak kuruyoruz.
+Thingspeak kütüphanesini aşağıdaki komutular kullanarak kuruyoruz.
 
    `pip3 install Thingspeak`.
    `pip3 install urllib3`.
 
  son olarak Raspberry pi ‘nin MCP3008 entegresi ile haberleşmeyi sağlamamız için Raspberry pi SPI protokolü aktive hale getiriyoruz.
+
 ![spi](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/spi.png)
 
 projemizin çalıştırılması için  Github 'da saklanan kodumuzu terminal üzerine aşağıdaki komut yazarak indiriyoruz
@@ -132,4 +133,4 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 
 
 >**Not:**
->Projenin çalışabilmesi için air-quality-measurement-with-Raspberry-Pi.4  klasör içersinde  dht11 dosyasının olması gerekiyor, bunun için >Adafruit_Python_DHT klasöründen  dht111 dosyasını  kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörüne atmamız lazım , aksi halde >kodlarımız hata verecektir!.
+>Projenin çalışabilmesi için air-quality-measurement-with-Raspberry-Pi.4  klasör içerisinde  dht11 dosyasının olması gerekiyor, bunun için >Adafruit_Python_DHT klasöründen  dht111 dosyasını  kopyalayıp air-quality-measurement-with-Raspberry-Pi.4 klasörüne atmamız lazım , aksi halde >kodlarımız hata verecektir!.
