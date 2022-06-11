@@ -1,6 +1,6 @@
 # air-quality-measurement-with-Raspberry-Pi.
 ## Projeninin Amacı
-projemizde Raspberry Pi 4 ile iç ortamlarda sıcaklık, nem, LPG, CO ve duman gibi hava kalitesi bileşenlerini ölçen sensör verilerinin iot tabanlı platform (Thingspeak) ortamına aktırılması ve Thingspeak ortamında ilgili bileşenlerin deşiğimi gerçek zamanlı olarak izlenmesi amaçlanmaktadır. Önerilen projenin mimarisi şekil 1 de verilmiştir. Burada veriler, sensör platformundan Raspberry pi 4 kart vasistasıyla alınmakladır ve bir internet protokol yardımıyla wifi üzerine Thingspeak ortamına aktarılmaktadır.
+Projemizde Raspberry Pi 4 ile iç ortamlarda sıcaklık, nem, LPG, CO ve duman gibi hava kalitesi bileşenlerini ölçen sensör verilerinin iot tabanlı platform (Thingspeak) ortamına aktırılması ve Thingspeak ortamında ilgili bileşenlerin deşiğimi gerçek zamanlı olarak izlenmesi amaçlanmaktadır. Önerilen projenin mimarisi şekil 1 de verilmiştir. Burada veriler, sensör platformundan Raspberry pi 4 kart vasistasıyla alınmakladır ve bir internet protokol yardımıyla wifi üzerine Thingspeak ortamına aktarılmaktadır.
 
 ![ama%C3%A7lanan%20sistem](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi/blob/main/ama%C3%A7lanan%20sistem.png)
 
