@@ -129,7 +129,7 @@ DHT11 sensörü için indirdiğimiz Adafruit_Python_DHT klasör içeresinden dht
 
 ![sonucc](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/sonucc.png)
 
-![thingspeak](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/thingspeak.png)
+![sonuclar](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/sonuclar.png)
 
 
 >**Not:**
