@@ -57,7 +57,7 @@ En son olarak “API Keys” sekmesine tıklıyoruz, Thingspeak bize Thingspeak 
 ![api1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/api1.png)
 
  ### Kodlar
- MCP3008 entegresinin Raspberry pi ile haberleşmesini sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalara[Raspberry Pi Gas Sensor MQ](https://github.com/tutRPi/Raspberry-Pi-Gas-Sensor-MQ) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplanan gazlar dışında diğer gazların değişimini incelemek isteyenler [mq2 datasheet](https://datasheetspdf.com/datasheet/MQ-2.html)ta log formunda verilen gazların karakteristik eğrisinin x ve y noktlarını ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanarak bulabilirler ve seçilen gaza bağlı olarak kodları değiştirebilirler.
+ MCP3008 entegresinin Raspberry pi ile haberleşmesini sağlayan ve mq2 sensörden veri alımı ve işleyişiyle ile ilgili kodlar ve açıklamalara[mq.py](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/commit/528e54b80b78dd283d75135a06592d016f484d3f) çalışmadan ulaşılabilir. mq2.py dosyasında hesaplanan gazlar dışında diğer gazların değişimini incelemek isteyenler [mq2 datasheet](https://datasheetspdf.com/datasheet/MQ-2.html)ta log formunda verilen gazların karakteristik eğrisinin x ve y noktlarını ve eğrinin eğimi [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) kullanarak bulabilirler ve seçilen gaza bağlı olarak kodları değiştirebilirler.
 
 Aşağıda verilen, Thonny IDE kullanılarak yazılmış Python program kodu ile ortamın sıcaklık ve nem değerleri, LPG, CO ve duman değişimlerinin ekrana yazdırılması ve bahsi geçen bileşenlerin verilerini Thingspeak ortamına aktarılması sağlanmaktadır.
 
