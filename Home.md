@@ -13,7 +13,7 @@ Proje için gerekli bileşenler şunlardır.
 * DHT11 nem ve sıcaklık sensörü.
 * MCP3008 ADC entegresi.
 * Bi-directional logic level converter(TTL).
-* 2 tane 10k direnc, Kablolar ve breadboard.
+* 2 tane 10kΩ direnc, Kablolar ve breadboard.
 
 ![gerekliaygitlar1](https://github.com/rohullah12344/air-quality-measurement-with-Raspberry-Pi.4/blob/main/gerekliaygitlar1.png).
 
